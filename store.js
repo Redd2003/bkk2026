@@ -5,7 +5,7 @@
   const cfg = window.TRIP_CONFIG || {};
   const live = !!(cfg.supabaseUrl && cfg.supabaseAnonKey && window.supabase);
   const LS_NICK = "bkkNick", LS_CACHE = "bkkCache", LS_MEMBER = "bkkMember";
-  const TABLES = ["stops", "hotels", "photos", "members", "checklist", "checks"];
+  const TABLES = ["stops", "hotels", "photos", "members", "checklist"];
   const lsGet = k => { try { return localStorage.getItem(k) } catch (e) { return null } };
   const lsSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v) } catch (e) {} };
 

@@ -330,3 +330,14 @@ legend{padding:0 6px;font-weight:700;font-size:14px}
 .dv-acts{display:flex;gap:8px;margin-top:6px}
 .drv .btn.ghost{color:#111;border-color:#e4ded3;background:#fff}
 .drv-x{margin-top:12px;min-height:52px}
+
+/* 泰文朗讀 */
+.phr li{align-items:center}
+.phr b{flex:1;text-align:right}
+.spk{flex:none;width:44px;height:44px;margin:-6px -8px -6px 0;border:0;border-radius:50%;background:none;color:var(--accent);display:grid;place-items:center}
+.spk.on,.dv-say-btn.on{animation:spkPulse 1s ease-in-out infinite}
+@keyframes spkPulse{50%{opacity:.45}}
+.dvph{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.dvph small{font:400 12px var(--sans);color:var(--faint)}
+.dv-say-btn{min-height:56px;font-size:17px;background:#1f6f6a;color:#fff;border:0;margin-top:4px}
+@media (prefers-reduced-motion:reduce){.spk.on,.dv-say-btn.on{animation:none}}

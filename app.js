@@ -328,6 +328,20 @@ const PLACES = [
  { k: "pty", tag: "芭達雅住宿・12/24–12/26", name: "Samsara Hotel Pattaya", th: "576, 15 หมู่ที่ 10 ถนนพัทยาสาย 3 ตำบลหนองปรือ อำเภอบางละมุง ชลบุรี 20150", en: "576, 15 Moo 10, Pattaya 3rd Rd, Nong Prue, Bang Lamung, Chon Buri 20150", q: "Samsara Hotel Pattaya" },
  { k: "dmk", tag: "回程・12/26 晚上", name: "ท่าอากาศยานดอนเมือง", sub: "อาคาร 1 ผู้โดยสารระหว่างประเทศ (ขาออก)", en: "Don Mueang International Airport — Terminal 1, International Departures", q: "Don Mueang International Airport Terminal 1" }
 ];
+/* 泰文朗讀（用手機內建的語音） */
+const SPK = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/></svg>';
+const spk = th => `<button class="spk" type="button" data-say="${esc(th)}" aria-label="用泰文念出來">${SPK}</button>`;
+function thVoice() { try { return speechSynthesis.getVoices().find(v => /^th/i.test(v.lang)) || null } catch (e) { return null } }
+if ("speechSynthesis" in window) { try { speechSynthesis.getVoices(); speechSynthesis.addEventListener("voiceschanged", () => {}) } catch (e) {} }
+function sayTh(text, btn) {
+ if (!("speechSynthesis" in window)) { alert("這支手機的瀏覽器不能朗讀，直接把畫面給司機看就好。"); return }
+ const v = thVoice();
+ if (!v && speechSynthesis.getVoices().length) alert("這支手機沒有泰文語音，念出來可能不準。iPhone：設定 → 輔助使用 → 朗讀內容 → 聲音 → 泰文；Android：設定 → 文字轉語音 → 安裝泰文。");
+ const u = new SpeechSynthesisUtterance(text);
+ u.lang = "th-TH"; if (v) u.voice = v; u.rate = 0.85;
+ if (btn) { btn.classList.add("on"); u.onend = u.onerror = () => btn.classList.remove("on") }
+ speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
 const PHRASES = [["請載我到這裡", "ช่วยไปส่งที่นี่หน่อย"], ["請跳表", "เปิดมิเตอร์ด้วย"], ["多少錢？", "เท่าไหร่"], ["停這裡就好", "จอดตรงนี้"]];
 
 function openTools(t) { if (t) tool = t; renderTool(); const d = $("toolSheet"); if (!d.open) openDlg(d); $("toolBody").scrollTop = 0 }
@@ -339,36 +353,33 @@ function renderTool() {
  else el.innerHTML = driverHTML();
 }
 
-/* 清單 */
+/* 清單：項目大家共用，打勾只存在自己手機 */
+const myChecks = (() => { try { return new Set(JSON.parse(localStorage.getItem("bkkChecks") || "[]")) } catch (e) { return new Set() } })();
+const saveChecks = () => { try { localStorage.setItem("bkkChecks", JSON.stringify([...myChecks])) } catch (e) {} };
 function checkHTML() {
- const me = S.me.uid, mem = data.members || {}, total = Math.max(Object.keys(mem).length, 1);
- const by = {}; (data.checks || []).forEach(c => (by[c.item_id] = by[c.item_id] || []).push(c.uid));
  const items = data.checklist || [];
- const mine = items.filter(x => (by[x.id] || []).includes(me)).length;
+ const canEdit = editing && S.me.member;
  const sec = (list, title) => {
   const its = items.filter(x => x.list === list).sort((a, b) => (a.o || 0) - (b.o || 0));
-  return `<section class="cks"><h4>${title}<span>${its.filter(x => (by[x.id] || []).includes(me)).length}/${its.length}</span></h4><ul>${its.map(x => {
-   const who = by[x.id] || [], on = who.includes(me);
-   const names = who.map(u => mem[u]).filter(Boolean);
-   return `<li class="ck${on ? " on" : ""}"><button class="ckb" type="button" data-ck="${esc(x.id)}" aria-pressed="${on}" aria-label="${on ? "取消" : ""}完成：${esc(x.text)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><span class="ckt">${esc(x.text)}${names.length ? `<small>${names.length === total && total > 1 ? "大家都好了" : `${esc(names.join("、"))} 好了`}</small>` : ""}</span>${editing && S.me.member ? `<button class="ckdel" type="button" data-ckdel="${esc(x.id)}" aria-label="刪除這項">${'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'}</button>` : ""}</li>`;
-  }).join("")}</ul>${S.me.member ? `<form class="ckadd" data-list="${list}"><input maxlength="80" placeholder="新增一項…" aria-label="新增到${title}"><button class="btn small" type="submit">加入</button></form>` : ""}</section>`;
+  return `<section class="cks"><h4>${title}<span>${its.filter(x => myChecks.has(x.id)).length}/${its.length}</span></h4><ul>${its.map(x => {
+   const on = myChecks.has(x.id);
+   return `<li class="ck${on ? " on" : ""}"><button class="ckb" type="button" data-ck="${esc(x.id)}" aria-pressed="${on}" aria-label="${esc(x.text)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><span class="ckt">${esc(x.text)}</span>${canEdit ? `<button class="ckdel" type="button" data-ckdel="${esc(x.id)}" aria-label="刪除這項"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>` : ""}</li>`;
+  }).join("")}</ul>${canEdit ? `<form class="ckadd" data-list="${list}"><input maxlength="80" placeholder="新增一項（大家都會看到）…" aria-label="新增到${title}"><button class="btn small" type="submit">加入</button></form>` : ""}</section>`;
  };
- const head = S.me.member
-  ? `<p class="ckme">${esc(S.me.nick || "你")}，你完成了 <b>${mine}</b> / ${items.length} 項。每個人各自打勾，大家看得到誰好了。</p>`
-  : `<div class="ckjoin"><p>每個人各自打勾，大家看得到誰準備好了。先加入編輯，才能打勾。</p><button class="btn small" type="button" data-joinnow>輸入通關碼</button></div>`;
- return head + sec("todo", "出發前要做") + sec("pack", "行李");
+ return `<p class="ckme">打勾只記在你自己的手機，不用登入。</p>` + sec("todo", "出發前要做") + sec("pack", "行李");
 }
 $("toolBody").addEventListener("click", async e => {
  const ck = e.target.closest("[data-ck]");
  if (ck) {
-  if (!S.me.member) { openJoin(); return }
-  const on = ck.getAttribute("aria-pressed") !== "true";
-  try { await S.toggleCheck(ck.dataset.ck, on) } catch (err) { alert(data.offline ? "沒有網路，晚點再打勾。" : "沒存到，請再試一次。") }
+  const id = ck.dataset.ck;
+  myChecks.has(id) ? myChecks.delete(id) : myChecks.add(id); saveChecks();
+  const y = $("toolBody").scrollTop; $("toolBody").innerHTML = checkHTML(); $("toolBody").scrollTop = y;
   return;
  }
+ const sp = e.target.closest("[data-say]");
+ if (sp) { sayTh(sp.dataset.say, sp); return }
  const del = e.target.closest("[data-ckdel]");
  if (del) { if (confirm("刪除這一項？大家的清單都會不見這項。")) try { await S.deleteItem(del.dataset.ckdel) } catch (err) { alert("刪除失敗，請再試一次。") } return }
- if (e.target.closest("[data-joinnow]")) { openJoin(); return }
  const fq = e.target.closest("[data-fxq]");
  if (fq) { $("fxThb").value = fq.dataset.fxq; fxCalc("thb"); return }
  const pl = e.target.closest("[data-place]");
@@ -421,7 +432,7 @@ $("toolBody").addEventListener("input", e => { if (e.target.id === "fxThb") fxCa
 /* 給司機看 */
 function driverHTML() {
  return `<p class="dvhint">點一下，手機橫著或直接拿給司機看。Grab 叫車時也可以複製地址貼上。</p><ul class="dvl">${PLACES.map(p => `<li><button type="button" class="dvc" data-place="${p.k}"><span class="dvtag">${esc(p.tag)}</span><b>${esc(p.name)}</b><span class="dvth" lang="th">${esc(p.th || p.sub)}</span></button></li>`).join("")}</ul>
- <h4 class="dvph">常用一句話</h4><ul class="phr">${PHRASES.map(([zh, th]) => `<li><span>${zh}</span><b lang="th">${th}</b></li>`).join("")}</ul>`;
+ <h4 class="dvph">常用一句話<small>點喇叭，手機會用泰文念出來</small></h4><ul class="phr">${PHRASES.map(([zh, th]) => `<li><span>${zh}</span><b lang="th">${th}</b>${spk(th)}</li>`).join("")}</ul>`;
 }
 function showDriver(k) {
  const p = PLACES.find(x => x.k === k); if (!p) return;
@@ -430,10 +441,12 @@ function showDriver(k) {
   <h2 class="dv-name"${p.th ? "" : ' lang="th"'}>${esc(p.name)}</h2>
   ${p.th ? `<p class="dv-th" lang="th">${esc(p.th)}</p>` : `<p class="dv-th" lang="th">${esc(p.sub)}</p>`}
   <p class="dv-en">${esc(p.en)}</p>
+  <button class="btn dv-say-btn" type="button" data-say="${esc("ช่วยไปส่งที่ " + (p.th ? p.th : p.name + " " + p.sub))}">${SPK}念給司機聽</button>
   <div class="dv-acts"><a class="btn" href="${esc(link)}" target="_blank" rel="noopener">${ic("pin")}Google 地圖</a><button class="btn ghost" type="button" data-copy="${esc(p.en)}">複製地址</button></div>`;
  openDlg($("drvDlg"));
 }
 $("drvBody").addEventListener("click", async e => {
+ const sp = e.target.closest("[data-say]"); if (sp) { sayTh(sp.dataset.say, sp); return }
  const c = e.target.closest("[data-copy]"); if (!c) return;
  try { await navigator.clipboard.writeText(c.dataset.copy); c.textContent = "已複製" } catch (err) { c.textContent = "請長按地址複製" }
 });
