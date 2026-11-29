@@ -1,0 +1,17 @@
+# 每天戳一下 Supabase，避免免費專案 7 天沒人用被自動暫停。
+# 只讀一筆行程資料，用的是網頁本來就公開的 publishable key。
+name: keep-supabase-awake
+on:
+  schedule:
+    - cron: "17 3 * * *"   # 每天 03:17 UTC（台灣 11:17）
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Read one row
+        run: |
+          curl -fsS --retry 3 \
+            -H "apikey: sb_publishable_b8wo4lUobqoPna6cby7atA_8ZWKb1I6" \
+            "https://lwceivgzfyrcovagzcnb.supabase.co/rest/v1/stops?select=id&limit=1"
