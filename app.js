@@ -4,7 +4,7 @@ const S = window.Store;
 const DAYS = [
  { k: "d21", hs: "", he: "bkk", d: "12/21", w: "一", t: "抵達曼谷", n: "高雄 18:00 飛，20:35 到廊曼機場（DMK），約 22:00 出機場。6 人叫 2 台 Grab，或叫一台 6 人座大車。" },
  { k: "d22", hs: "bkk", he: "bkk", d: "12/22", w: "二", t: "水門・暹羅・AETHER・朱拉夜市", n: "最晚 12:30～13:00 到水門就好，早上兩間起得來再去。" },
- { k: "d23", hs: "bkk", he: "bkk", d: "12/23", w: "三", t: "三龍街・咖哩飯・鄭王廟・火山排骨", n: "最晚 12:00 到龍蓮寺站。晚上結束約 23:00，隔天要退房，先收行李。" },
+ { k: "d23", hs: "bkk", he: "bkk", d: "12/23", w: "三", t: "嵩越路（松瓦路）・咖哩飯・鄭王廟・火山排骨", n: "最晚 12:00 到龍蓮寺站。晚上結束約 23:00，隔天要退房，先收行李。" },
  { k: "d24", hs: "bkk", he: "pty", d: "12/24", w: "四", t: "退房・吃逛・前往芭達雅", n: "包車已安排，行李整天放車上。退房時間請先確認。17:30 出發去芭達雅。" },
  { k: "d25", hs: "pty", he: "pty", d: "12/25", w: "五", t: "格蘭島快艇・週末夜市", n: "10:30 左右出發。包快艇前講好回程時間、上下船海灘、是否含來回。" },
  { k: "d26", hs: "pty", he: "", d: "12/26", w: "六", t: "恰圖恰・Sky Bar・Asiatique・廊曼返台", n: "最晚 10:30 退房出發。男生穿長褲＋包鞋（Sky Bar 規定）。大麻相關的東西退房前用完或丟掉，行李口袋都檢查，任何東西都不能帶上飛機。" }
@@ -239,7 +239,7 @@ function renderPhotos() {
 /* ---------- 天氣列＋當天小抄 ---------- */
 let notes = null, memoOpen = false;
 const wxData = {};
-fetch("data/daynotes.json?v=10").then(r => r.json()).then(j => { notes = j; render() }).catch(() => {});
+fetch("data/daynotes.json?v=11").then(r => r.json()).then(j => { notes = j; render() }).catch(() => {});
 const NIC = {
  rule: '<path d="M9 4h6v3H9z"/><path d="M15 5h3v16H6V5h3"/><path d="M9 13l2 2 4-4"/>',
  safe: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
@@ -311,6 +311,137 @@ function renderMemo(d) {
 }
 $("memoFab").addEventListener("click", () => { $("msB").scrollTop = 0; $("memoSheet").showModal() });
 $("memoSheet").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.close() });
+
+/* ---------- 離線提示 ---------- */
+function renderOffline() {
+ const b = $("offBar");
+ if (!data.offline) { b.hidden = true; return }
+ const t = data.savedAt ? new Date(data.savedAt) : null;
+ b.hidden = false;
+ b.textContent = `沒有網路，顯示的是${t ? ` ${t.getMonth() + 1}/${t.getDate()} ${String(t.getHours()).padStart(2, "0")}:${String(t.getMinutes()).padStart(2, "0")} ` : "上次"}存下的資料。改不了東西，連上網路會自動更新。`;
+}
+
+/* ---------- 工具：清單／匯率／給司機看 ---------- */
+let tool = "check";
+const PLACES = [
+ { k: "bkk", tag: "曼谷住宿・12/21–12/24", name: "508 Lodge Bangkok Poolvilla Resort", th: "ซอยพัฒนาการ 14 แขวงสวนหลวง เขตสวนหลวง กรุงเทพมหานคร 10250", en: "1 Phatthanakan 14 Alley, Suan Luang, Bangkok 10250", q: "508 Lodge Bangkok Poolvilla Resort" },
+ { k: "pty", tag: "芭達雅住宿・12/24–12/26", name: "Samsara Hotel Pattaya", th: "576, 15 หมู่ที่ 10 ถนนพัทยาสาย 3 ตำบลหนองปรือ อำเภอบางละมุง ชลบุรี 20150", en: "576, 15 Moo 10, Pattaya 3rd Rd, Nong Prue, Bang Lamung, Chon Buri 20150", q: "Samsara Hotel Pattaya" },
+ { k: "dmk", tag: "回程・12/26 晚上", name: "ท่าอากาศยานดอนเมือง", sub: "อาคาร 1 ผู้โดยสารระหว่างประเทศ (ขาออก)", en: "Don Mueang International Airport — Terminal 1, International Departures", q: "Don Mueang International Airport Terminal 1" }
+];
+const PHRASES = [["請載我到這裡", "ช่วยไปส่งที่นี่หน่อย"], ["請跳表", "เปิดมิเตอร์ด้วย"], ["多少錢？", "เท่าไหร่"], ["停這裡就好", "จอดตรงนี้"]];
+
+function openTools(t) { if (t) tool = t; renderTool(); const d = $("toolSheet"); if (!d.open) openDlg(d); $("toolBody").scrollTop = 0 }
+function renderTool() {
+ document.querySelectorAll("[data-tool]").forEach(b => b.setAttribute("aria-selected", b.dataset.tool === tool));
+ const el = $("toolBody");
+ if (tool === "check") el.innerHTML = checkHTML();
+ else if (tool === "fx") { el.innerHTML = fxHTML(); fxLoad() }
+ else el.innerHTML = driverHTML();
+}
+
+/* 清單 */
+function checkHTML() {
+ const me = S.me.uid, mem = data.members || {}, total = Math.max(Object.keys(mem).length, 1);
+ const by = {}; (data.checks || []).forEach(c => (by[c.item_id] = by[c.item_id] || []).push(c.uid));
+ const items = data.checklist || [];
+ const mine = items.filter(x => (by[x.id] || []).includes(me)).length;
+ const sec = (list, title) => {
+  const its = items.filter(x => x.list === list).sort((a, b) => (a.o || 0) - (b.o || 0));
+  return `<section class="cks"><h4>${title}<span>${its.filter(x => (by[x.id] || []).includes(me)).length}/${its.length}</span></h4><ul>${its.map(x => {
+   const who = by[x.id] || [], on = who.includes(me);
+   const names = who.map(u => mem[u]).filter(Boolean);
+   return `<li class="ck${on ? " on" : ""}"><button class="ckb" type="button" data-ck="${esc(x.id)}" aria-pressed="${on}" aria-label="${on ? "取消" : ""}完成：${esc(x.text)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><span class="ckt">${esc(x.text)}${names.length ? `<small>${names.length === total && total > 1 ? "大家都好了" : `${esc(names.join("、"))} 好了`}</small>` : ""}</span>${editing && S.me.member ? `<button class="ckdel" type="button" data-ckdel="${esc(x.id)}" aria-label="刪除這項">${'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'}</button>` : ""}</li>`;
+  }).join("")}</ul>${S.me.member ? `<form class="ckadd" data-list="${list}"><input maxlength="80" placeholder="新增一項…" aria-label="新增到${title}"><button class="btn small" type="submit">加入</button></form>` : ""}</section>`;
+ };
+ const head = S.me.member
+  ? `<p class="ckme">${esc(S.me.nick || "你")}，你完成了 <b>${mine}</b> / ${items.length} 項。每個人各自打勾，大家看得到誰好了。</p>`
+  : `<div class="ckjoin"><p>每個人各自打勾，大家看得到誰準備好了。先加入編輯，才能打勾。</p><button class="btn small" type="button" data-joinnow>輸入通關碼</button></div>`;
+ return head + sec("todo", "出發前要做") + sec("pack", "行李");
+}
+$("toolBody").addEventListener("click", async e => {
+ const ck = e.target.closest("[data-ck]");
+ if (ck) {
+  if (!S.me.member) { openJoin(); return }
+  const on = ck.getAttribute("aria-pressed") !== "true";
+  try { await S.toggleCheck(ck.dataset.ck, on) } catch (err) { alert(data.offline ? "沒有網路，晚點再打勾。" : "沒存到，請再試一次。") }
+  return;
+ }
+ const del = e.target.closest("[data-ckdel]");
+ if (del) { if (confirm("刪除這一項？大家的清單都會不見這項。")) try { await S.deleteItem(del.dataset.ckdel) } catch (err) { alert("刪除失敗，請再試一次。") } return }
+ if (e.target.closest("[data-joinnow]")) { openJoin(); return }
+ const fq = e.target.closest("[data-fxq]");
+ if (fq) { $("fxThb").value = fq.dataset.fxq; fxCalc("thb"); return }
+ const pl = e.target.closest("[data-place]");
+ if (pl) showDriver(pl.dataset.place);
+});
+$("toolBody").addEventListener("submit", async e => {
+ const f = e.target.closest(".ckadd"); if (!f) return;
+ e.preventDefault();
+ const inp = f.querySelector("input"), v = inp.value.trim(); if (!v) return;
+ try { await S.addItem(f.dataset.list, v); inp.value = "" } catch (err) { alert("沒存到，請再試一次。") }
+});
+
+/* 匯率 */
+let fxRate = null, fxAt = "";
+function fxHTML() {
+ return `<div class="fx">
+  <label class="fxr"><span>泰銖 THB</span><input id="fxThb" inputmode="decimal" placeholder="0" autocomplete="off"></label>
+  <div class="fxeq" aria-hidden="true">≈</div>
+  <label class="fxr"><span>台幣 TWD</span><input id="fxTwd" inputmode="decimal" placeholder="0" autocomplete="off"></label>
+  <div class="fxq">${[20, 100, 300, 500, 1000, 2000].map(n => `<button type="button" data-fxq="${n}">฿${n.toLocaleString()}</button>`).join("")}</div>
+  <p class="fxmeta" id="fxMeta">讀取匯率中…</p>
+ </div>`;
+}
+async function fxLoad() {
+ try { const c = JSON.parse(localStorage.getItem("bkkFx") || "null"); if (c) { fxRate = c.r; fxAt = c.at } } catch (e) {}
+ fxShow();
+ const fresh = fxAt && Date.now() - new Date(fxAt).getTime() < 6 * 3600e3;
+ if (fresh) return;
+ try {
+  const j = await (await fetch("https://open.er-api.com/v6/latest/THB")).json();
+  if (j && j.rates && j.rates.TWD) { fxRate = j.rates.TWD; fxAt = new Date().toISOString(); try { localStorage.setItem("bkkFx", JSON.stringify({ r: fxRate, at: fxAt })) } catch (e) {} }
+ } catch (e) {}
+ fxShow();
+}
+function fxShow() {
+ const m = $("fxMeta"); if (!m) return;
+ if (!fxRate) { m.textContent = "需要網路才能拿到匯率，連上網路後再打開一次。"; return }
+ const t = new Date(fxAt);
+ m.innerHTML = `1 泰銖 ≈ <b>${fxRate.toFixed(3)}</b> 台幣・100 泰銖 ≈ ${Math.round(fxRate * 100)} 台幣<br><small>${t.getMonth() + 1}/${t.getDate()} 取得，來源 ExchangeRate-API，實際換匯會比這個差一點。</small>`;
+ fxCalc("thb");
+}
+function fxCalc(from) {
+ const a = $("fxThb"), b = $("fxTwd"); if (!a || !fxRate) return;
+ const n = v => parseFloat(String(v).replace(/,/g, ""));
+ if (from === "thb") { const v = n(a.value); b.value = isFinite(v) ? Math.round(v * fxRate).toLocaleString() : "" }
+ else { const v = n(b.value); a.value = isFinite(v) ? Math.round(v / fxRate).toLocaleString() : "" }
+}
+$("toolBody").addEventListener("input", e => { if (e.target.id === "fxThb") fxCalc("thb"); else if (e.target.id === "fxTwd") fxCalc("twd") });
+
+/* 給司機看 */
+function driverHTML() {
+ return `<p class="dvhint">點一下，手機橫著或直接拿給司機看。Grab 叫車時也可以複製地址貼上。</p><ul class="dvl">${PLACES.map(p => `<li><button type="button" class="dvc" data-place="${p.k}"><span class="dvtag">${esc(p.tag)}</span><b>${esc(p.name)}</b><span class="dvth" lang="th">${esc(p.th || p.sub)}</span></button></li>`).join("")}</ul>
+ <h4 class="dvph">常用一句話</h4><ul class="phr">${PHRASES.map(([zh, th]) => `<li><span>${zh}</span><b lang="th">${th}</b></li>`).join("")}</ul>`;
+}
+function showDriver(k) {
+ const p = PLACES.find(x => x.k === k); if (!p) return;
+ const h = H(k) || {}, link = h.maps_link || mapUrl(p.q);
+ $("drvBody").innerHTML = `<p class="dv-say" lang="th">ช่วยไปส่งที่นี่หน่อย<small>請載我到這裡</small></p>
+  <h2 class="dv-name"${p.th ? "" : ' lang="th"'}>${esc(p.name)}</h2>
+  ${p.th ? `<p class="dv-th" lang="th">${esc(p.th)}</p>` : `<p class="dv-th" lang="th">${esc(p.sub)}</p>`}
+  <p class="dv-en">${esc(p.en)}</p>
+  <div class="dv-acts"><a class="btn" href="${esc(link)}" target="_blank" rel="noopener">${ic("pin")}Google 地圖</a><button class="btn ghost" type="button" data-copy="${esc(p.en)}">複製地址</button></div>`;
+ openDlg($("drvDlg"));
+}
+$("drvBody").addEventListener("click", async e => {
+ const c = e.target.closest("[data-copy]"); if (!c) return;
+ try { await navigator.clipboard.writeText(c.dataset.copy); c.textContent = "已複製" } catch (err) { c.textContent = "請長按地址複製" }
+});
+$("toolBtn").addEventListener("click", () => openTools());
+document.querySelectorAll("[data-tool]").forEach(b => b.addEventListener("click", () => { tool = b.dataset.tool; renderTool() }));
+$("toolSheet").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.close() });
+$("drvDlg").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.close() });
+
 /* ---------- 整頁 ---------- */
 function render() {
  renderDays();
@@ -318,6 +449,8 @@ function render() {
  $("editBtn").setAttribute("aria-pressed", editing);
  $("editLbl").textContent = editing ? "完成" : "編輯";
  $("demoBar").hidden = S.mode !== "demo";
+ renderOffline();
+ if ($("toolSheet").open && tool === "check") { const y = $("toolBody").scrollTop; $("toolBody").innerHTML = checkHTML(); $("toolBody").scrollTop = y }
  const all = cur === "all";
  $("overview").hidden = !all; $("dayView").hidden = all;
  if (all) $("memoFab").hidden = true;
@@ -348,16 +481,18 @@ const openDlg = d => { try { d.showModal() } catch (e) { d.setAttribute("open", 
 document.querySelectorAll("dialog [data-close]").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
 $("editBtn").addEventListener("click", () => {
  if (editing) { editing = false; render(); return }
- if (!S.me.member) { $("jNick").value = S.me.nick || ""; $("jErr").textContent = ""; openDlg($("joinDlg")); return }
+ if (!S.me.member) { openJoin(true); return }
  editing = true; render();
 });
+let joinEdit = false;
+function openJoin(edit) { joinEdit = !!edit; $("jNick").value = S.me.nick || ""; $("jErr").textContent = ""; openDlg($("joinDlg")) }
 $("joinForm").addEventListener("submit", async e => {
  e.preventDefault(); $("jErr").textContent = "";
  const code = $("jCode").value, nick = $("jNick").value.trim(); if (!nick) return;
  try {
   const ok = await S.join(code, nick);
   if (!ok) { $("jErr").textContent = "通關碼不對，再試一次。"; return }
-  $("joinDlg").close(); editing = true; render();
+  $("joinDlg").close(); if (joinEdit) editing = true; render();
  } catch (err) { console.error(err); $("jErr").textContent = "連線失敗，請稍後再試。" }
 });
 function fail(err) { console.error(err); $("status").textContent = "存檔失敗，請確認網路後再試。" }

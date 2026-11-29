@@ -4,13 +4,15 @@
 (function () {
   const cfg = window.TRIP_CONFIG || {};
   const live = !!(cfg.supabaseUrl && cfg.supabaseAnonKey && window.supabase);
-  const LS_NICK = "bkkNick";
+  const LS_NICK = "bkkNick", LS_CACHE = "bkkCache", LS_MEMBER = "bkkMember";
+  const TABLES = ["stops", "hotels", "photos", "members", "checklist", "checks"];
   const lsGet = k => { try { return localStorage.getItem(k) } catch (e) { return null } };
   const lsSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v) } catch (e) {} };
 
-  const state = { stops: [], hotels: {}, photos: [], members: {} };
+  const state = { stops: [], hotels: {}, photos: [], members: {}, checklist: [], checks: [], offline: false, savedAt: 0 };
   let onChange = () => {};
   const emit = () => onChange(state);
+  const save = () => { const { offline, ...rest } = state; lsSet(LS_CACHE, JSON.stringify(rest)) };
 
   // 照片：前端先縮圖，一張大圖（最長邊 2048）＋一張小圖（480）
   async function resize(file, max, q) {
@@ -57,6 +59,9 @@
     },
     async addPhoto(day, up) { state.photos.unshift({ id: "p" + Date.now(), day, url: up.url, url_sm: up.sm, by_uid: "demo", by_name: this.me.nick, at: new Date().toISOString() }); emit() },
     async deletePhoto(p) { state.photos = state.photos.filter(x => x.id !== p.id); emit() },
+    async toggleCheck(id, on) { state.checks = state.checks.filter(c => !(c.item_id === id && c.uid === "demo")); if (on) state.checks.push({ item_id: id, uid: "demo" }); emit() },
+    async addItem(list, text) { state.checklist.push({ id: "c" + Date.now(), list, text, o: 999 }); emit() },
+    async deleteItem(id) { state.checklist = state.checklist.filter(x => x.id !== id); emit() },
     imgUrl
   };
 
@@ -72,38 +77,48 @@
     async start(cb) {
       onChange = cb;
       sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true } });
-      const { data: { session } } = await sb.auth.getSession();
-      if (session) { this.me.uid = session.user.id; await this.checkMember() }
-      await Promise.all(["stops", "hotels", "photos", "members"].map(t => this.load(t)));
-      emit();
+      // 先拿上次存在手機裡的資料，馬上畫出來（沒網路也能看）
+      try { const c = JSON.parse(lsGet(LS_CACHE) || "null"); if (c && c.stops) { Object.assign(state, c, { offline: !navigator.onLine }); emit() } } catch (e) {}
+      try { const { data: { session } } = await sb.auth.getSession(); if (session) { this.me.uid = session.user.id; this.me.member = lsGet(LS_MEMBER) === session.user.id } } catch (e) {}
+      await this.refresh();
+      if (this.me.uid) this.checkMember().then(emit).catch(() => {});
       const timers = {};
       sb.channel("trip")
         .on("postgres_changes", { event: "*", schema: "public" }, p => {
           clearTimeout(timers[p.table]);
-          timers[p.table] = setTimeout(async () => { await this.load(p.table); emit() }, 150);
+          timers[p.table] = setTimeout(async () => { try { await this.load(p.table); save() } catch (e) {} emit() }, 150);
         })
         .subscribe();
-      // 手機從背景回來時補抓一次，避免漏掉
-      document.addEventListener("visibilitychange", async () => {
-        if (document.visibilityState === "visible") { await Promise.all(["stops", "hotels", "photos", "members"].map(t => this.load(t))); emit() }
-      });
+      // 手機從背景回來、或網路恢復時補抓一次
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") this.refresh() });
+      window.addEventListener("online", () => this.refresh());
+      window.addEventListener("offline", () => { state.offline = true; emit() });
+    },
+    async refresh() {
+      try {
+        await Promise.all(TABLES.map(t => this.load(t)));
+        state.offline = false; state.savedAt = Date.now(); save();
+      } catch (e) { state.offline = true }
+      emit();
     },
     async load(t) {
       if (t === "stops") state.stops = chk(await sb.from("stops").select("*"));
       else if (t === "hotels") state.hotels = Object.fromEntries(chk(await sb.from("hotels").select("*")).map(x => [x.id, x]));
       else if (t === "photos") state.photos = chk(await sb.from("photos").select("*").order("at", { ascending: false }));
       else if (t === "members") state.members = Object.fromEntries(chk(await sb.from("members").select("uid,nick")).map(x => [x.uid, x.nick]));
+      else if (t === "checklist") state.checklist = chk(await sb.from("checklist").select("*").order("o"));
+      else if (t === "checks") state.checks = chk(await sb.from("checks").select("item_id,uid"));
     },
     async checkMember() {
       const { data } = await sb.from("members").select("nick").eq("uid", this.me.uid).maybeSingle();
-      this.me.member = !!data; if (data) { this.me.nick = data.nick; lsSet(LS_NICK, data.nick) }
+      this.me.member = !!data; lsSet(LS_MEMBER, data ? this.me.uid : null); if (data) { this.me.nick = data.nick; lsSet(LS_NICK, data.nick) }
     },
     async join(code, nick) {
       let { data: { session } } = await sb.auth.getSession();
       if (!session) { const r = await sb.auth.signInAnonymously(); if (r.error) throw r.error; session = r.data.session }
       this.me.uid = session.user.id;
       const ok = chk(await sb.rpc("join_trip", { p_code: code.trim(), p_nick: nick.trim() }));
-      if (ok) { this.me.member = true; this.me.nick = nick.trim(); lsSet(LS_NICK, this.me.nick); await this.load("members") }
+      if (ok) { this.me.member = true; this.me.nick = nick.trim(); lsSet(LS_NICK, this.me.nick); lsSet(LS_MEMBER, this.me.uid); await this.load("members") }
       return !!ok;
     },
     leave() { this.me.member = false },
@@ -124,6 +139,19 @@
       chk(await sb.from("photos").delete().eq("id", p.id));
       if (p.path) await sb.storage.from("trip").remove([p.path + ".jpg", p.path + "-sm.jpg"]);
     },
+    async toggleCheck(id, on) {
+      // 先在畫面上打勾，再寫進雲端
+      state.checks = state.checks.filter(c => !(c.item_id === id && c.uid === this.me.uid));
+      if (on) state.checks.push({ item_id: id, uid: this.me.uid });
+      emit();
+      if (on) chk(await sb.from("checks").upsert({ item_id: id, uid: this.me.uid }));
+      else chk(await sb.from("checks").delete().eq("item_id", id).eq("uid", this.me.uid));
+    },
+    async addItem(list, text) {
+      const o = Math.max(0, ...state.checklist.filter(x => x.list === list).map(x => x.o || 0)) + 10;
+      chk(await sb.from("checklist").insert({ list, text: text.trim().slice(0, 80), o }));
+    },
+    async deleteItem(id) { chk(await sb.from("checklist").delete().eq("id", id)) },
     imgUrl
   };
 

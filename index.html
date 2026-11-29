@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <header class="top">
@@ -27,10 +27,16 @@
    <h1>曼谷・芭達雅</h1>
    <p class="sub">12/21（一）→ 12/27（日）02:35 返台</p>
   </div>
+  <div class="topbtns">
+  <button class="editbtn tbtn" id="toolBtn" type="button" aria-haspopup="dialog" aria-label="工具：清單、匯率、給司機看">
+   <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>
+   <span>工具</span>
+  </button>
   <button class="editbtn" id="editBtn" type="button" aria-pressed="false">
    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>
    <span id="editLbl">編輯</span>
   </button>
+  </div>
  </div>
 </header>
 
@@ -38,6 +44,7 @@
  <div class="wrap days" id="days" role="tablist"></div>
 </nav>
 
+<div class="offbar" id="offBar" role="status" hidden></div>
 <div class="demo" id="demoBar" hidden>預覽模式：資料還沒接上雲端，改動不會存檔。</div>
 
 <main class="wrap" id="main">
@@ -124,7 +131,7 @@
   <label class="f">名稱<input id="fN" required maxlength="80"></label>
   <label class="f">Google 地圖搜尋字<span class="fh">英文店名＋城市最準</span><input id="fQ" maxlength="200"></label>
   <label class="f">備註<textarea id="fP" rows="3" maxlength="1000"></textarea></label>
-  <label class="f">同區群組<span class="fh">相鄰的點填一樣的名字，會收成一張卡</span><input id="fG" maxlength="40" placeholder="例：三龍街小店"></label>
+  <label class="f">同區群組<span class="fh">相鄰的點填一樣的名字，會收成一張卡</span><input id="fG" maxlength="40" placeholder="例：嵩越路小店"></label>
   <div class="f">位置<span class="fh">在地圖上點一下設定；也可貼上 Google 地圖座標</span>
    <div class="pick" id="pickMap"></div>
    <div class="two"><input id="fC" maxlength="60" placeholder="13.7437, 100.4888" inputmode="decimal" aria-label="座標"><button class="btn ghost small" type="button" id="fCclr">清除</button></div>
@@ -168,8 +175,22 @@
  <div class="sh-h"><div><h3 id="msT"><em>欸！</em>出門前看一下</h3><p class="sh-d" id="msD"></p></div><button class="sh-x" type="button" data-close aria-label="關閉"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
  <div class="sh-b" id="msB"></div>
 </dialog>
-<script src="config.js?v=10"></script>
-<script src="store.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<dialog class="sheet tools" id="toolSheet" aria-labelledby="tsT">
+ <div class="sh-grab" aria-hidden="true"></div>
+ <div class="sh-h"><div><h3 id="tsT">工具</h3></div><button class="sh-x" type="button" data-close aria-label="關閉"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <div class="tseg" role="tablist" aria-label="工具">
+  <button type="button" role="tab" data-tool="check" aria-selected="true">清單</button>
+  <button type="button" role="tab" data-tool="fx" aria-selected="false">匯率</button>
+  <button type="button" role="tab" data-tool="driver" aria-selected="false">給司機看</button>
+ </div>
+ <div class="sh-b" id="toolBody"></div>
+</dialog>
+<dialog class="drv" id="drvDlg" aria-label="給司機看的地址">
+ <div class="drv-in" id="drvBody"></div>
+ <button class="btn ghost drv-x" type="button" data-close>關閉</button>
+</dialog>
+<script src="config.js?v=11"></script>
+<script src="store.js?v=11"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>
