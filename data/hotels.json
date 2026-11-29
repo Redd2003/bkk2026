@@ -1,0 +1,20 @@
+[
+ {
+  "id": "bkk",
+  "name": "Lodge Bangkok Poolvilla Resort",
+  "q": "Lodge Bangkok Poolvilla Resort",
+  "lat": 13.7385415,
+  "lng": 100.6063837,
+  "nights": "12/21-12/24",
+  "mapsLink": "https://maps.app.goo.gl/fr1mty3rn2wrQwG69"
+ },
+ {
+  "id": "pty",
+  "name": "Samsara Hotel Pattaya",
+  "q": "Samsara Hotel Pattaya",
+  "lat": null,
+  "lng": null,
+  "nights": "12/24-12/26",
+  "mapsLink": "https://maps.app.goo.gl/1YbiC7FW5ZwWuky58"
+ }
+]

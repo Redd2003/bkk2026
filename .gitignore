@@ -1,0 +1,7 @@
+# 不公開：本機設定、舊版備份、交接筆記、含通關碼的 SQL
+.claude/
+old/
+HANDOFF.md
+SETUP.md
+sql/
+.DS_Store

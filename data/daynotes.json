@@ -1,0 +1,490 @@
+{
+ "updated": "2026-11-30",
+ "climate": {
+  "_note": "Open-Meteo 歷史資料，2016–2025 年 12/21–12/26 平均；PM2.5 為 2022–2025 年同期",
+  "bkk": {
+   "name": "曼谷",
+   "lat": 13.75,
+   "lng": 100.52,
+   "hi": 31,
+   "lo": 22,
+   "rainDays": 5,
+   "pm": 42,
+   "pmBadPct": 37
+  },
+  "pty": {
+   "name": "芭達雅",
+   "lat": 12.93,
+   "lng": 100.88,
+   "hi": 30,
+   "lo": 23,
+   "rainDays": 23,
+   "pm": 16,
+   "pmBadPct": 4
+  }
+ },
+ "days": {
+  "d21": {
+   "city": "bkk",
+   "items": [
+    {
+     "lv": "hi",
+     "cat": "rule",
+     "t": "入境卡 TDAC 要先填",
+     "d": "落地前 72 小時內（12/18 晚上以後）上官網 tdac.immigration.go.th 填，免費。要收錢的都是假網站。",
+     "src": [
+      [
+       "TDAC 說明",
+       "https://en.wikipedia.org/wiki/Thailand_Digital_Arrival_Card"
+      ]
+     ]
+    },
+    {
+     "lv": "hi",
+     "cat": "move",
+     "t": "是廊曼機場 DMK，不是素萬那普",
+     "d": "機票是泰國亞洲航空 FD235 高雄 18:00 → 廊曼 DMK 20:35，回程 FD234 也從廊曼飛。叫車目的地、跟司機講的都要是 Don Mueang。"
+    },
+    {
+     "lv": "hi",
+     "cat": "rule",
+     "t": "每人帶 2 萬泰銖等值現金",
+     "d": "外交部提醒：移民局可能抽查財力，信用卡不算。台幣、美金換算夠 2 萬泰銖也可以。",
+     "src": [
+      [
+       "外交部 泰國",
+       "https://www.boca.gov.tw/sp-trwa-content-2936-ae708-1.html"
+      ]
+     ]
+    },
+    {
+     "lv": "hi",
+     "cat": "rule",
+     "t": "通關要準備好的東西",
+     "d": "手機先存好：TDAC 的 QR Code 截圖、回程機票（FD234）截圖、飯店訂單截圖。現金 2 萬泰銖等值放隨身包。移民官問就給看，通常很快。"
+    },
+    {
+     "lv": "hi",
+     "cat": "rule",
+     "t": "電子菸別帶",
+     "d": "泰國電子菸違法，帶入或使用都可能被罰款甚至拘留。"
+    },
+    {
+     "lv": "mid",
+     "cat": "rule",
+     "t": "菸每人最多 1 條",
+     "d": "泰國入境每人限帶 200 支（1 條）菸，超過會被罰。"
+    },
+    {
+     "lv": "mid",
+     "cat": "move",
+     "t": "怎麼出關比較快",
+     "d": "下飛機直接走去入境大廳排隊，廁所、換錢都等過關後再說；跟大家分散排不同隊沒關係，出關後在行李轉盤集合。隊伍分「外國人」和「泰國人」，排 Foreigners。入境卡 TDAC 沒填的現場要另外填，會卡很久。"
+    },
+    {
+     "lv": "mid",
+     "cat": "rule",
+     "t": "換錢：機場只換一點點",
+     "d": "機場匯率差，只換叫車和宵夜的錢。大筆的去市區 Asok 站附近的 Super Rich（綠色招牌匯率比較好）。能用現金就用現金，信用卡比較容易被盜刷。"
+    },
+    {
+     "lv": "mid",
+     "cat": "safe",
+     "t": "外交部：泰國黃色警示",
+     "d": "只有泰柬邊境幾個省是橙色（避免前往）。我們去的曼谷、芭達雅都不在裡面。",
+     "src": [
+      [
+       "外交部 泰國",
+       "https://www.boca.gov.tw/sp-trwa-content-2936-ae708-1.html"
+      ]
+     ]
+    },
+    {
+     "lv": "mid",
+     "cat": "move",
+     "t": "出機場只叫 App 的車",
+     "d": "Grab 或 Bolt 叫 6 人座（XL），上車點照 App 指示。不要跟在出口拉客的人走。廊曼到飯店約 40～60 分鐘（預估）。"
+    },
+    {
+     "lv": "info",
+     "cat": "rule",
+     "t": "TDAC 住址怎麼填",
+     "d": "住宿地址填：508 Lodge Bangkok Poolvilla Resort, 1 Phatthanakan 14 Alley, Suan Luang, Bangkok 10250。航班填 FD235。"
+    },
+    {
+     "lv": "info",
+     "cat": "open",
+     "t": "Chim Chum 時間沒查證",
+     "d": "只有 IG 舊貼文寫到 02:00。宵夜前先用 Google Maps 確認還開著。"
+    }
+   ]
+  },
+  "d22": {
+   "city": "bkk",
+   "items": [
+    {
+     "lv": "hi",
+     "cat": "air",
+     "t": "空氣可能不好，帶口罩",
+     "d": "過去 4 年同一週，曼谷大約 37% 的時間 PM2.5 超過泰國標準（37.5）。鼻子敏感的人戴口罩逛街。",
+     "src": [
+      [
+       "Open-Meteo 歷史資料",
+       "https://open-meteo.com/en/docs/air-quality-api"
+      ]
+     ]
+    },
+    {
+     "lv": "hi",
+     "cat": "book",
+     "t": "Fran's 可以線上訂位，建議先訂",
+     "d": "人氣早午餐，尖峰常客滿，一組 2 小時。要去的話先上官網或 Google Maps 的訂位按鈕訂 10:00、6 人。電話 092-131-0786（Wongnai 資料）。",
+     "src": [
+      [
+       "Time Out",
+       "https://www.timeout.com/bangkok/restaurants/frans"
+      ],
+      [
+       "Wongnai",
+       "https://www.wongnai.com/restaurants/1842384Xn"
+      ]
+     ]
+    },
+    {
+     "lv": "mid",
+     "cat": "safe",
+     "t": "水門、暹羅人超多",
+     "d": "包包背前面、手機別放後口袋。有人說「景點今天沒開，帶你去別的地方」通常是詐騙（寶石店、訂製西裝）。"
+    },
+    {
+     "lv": "mid",
+     "cat": "open",
+     "t": "Jeh O 至少排 1～2 小時",
+     "d": "一到朱拉夜市就先去抽號碼牌，再逛。"
+    },
+    {
+     "lv": "info",
+     "cat": "weather",
+     "t": "中午很曬、晚上舒服",
+     "d": "白天約 31°C，紫外線強。AETHER 頂樓傍晚有風，很舒服。"
+    },
+    {
+     "lv": "info",
+     "cat": "event",
+     "t": "順路的話：ICONSIAM 聖誕燈光秀",
+     "d": "到 12/25，每晚 18:30、19:30、20:30 有河岸燈光秀（今天行程沒排，順路才去）。",
+     "src": [
+      [
+       "BK Magazine",
+       "https://www.bkmagazine.com/things-to-do/the-big-list-of-christmas-events-in-bangkok-for-2026/"
+      ]
+     ]
+    },
+    {
+     "lv": "mid",
+     "cat": "book",
+     "t": "Jeh O：只能現場排",
+     "d": "沒找到可以事先訂位的管道。有報導說用 QueQ App 叫號，但查不到現在還有沒有，到場先抽號碼牌最實在。",
+     "src": [
+      [
+       "QueQ App",
+       "https://apps.apple.com/app/id876343584"
+      ]
+     ]
+    },
+    {
+     "lv": "info",
+     "cat": "book",
+     "t": "AETHER：查不到訂位方式",
+     "d": "新開的店，網路上沒有公開的訂位頁。想坐好位子，先私訊他們的 IG 問。"
+    }
+   ]
+  },
+  "d23": {
+   "city": "bkk",
+   "items": [
+    {
+     "lv": "hi",
+     "cat": "rule",
+     "t": "鄭王廟：肩膀、膝蓋要遮",
+     "d": "無袖和短褲會被擋。帶一件薄外套或圍巾，進去前披上。"
+    },
+    {
+     "lv": "hi",
+     "cat": "rule",
+     "t": "Highland Café：沒處方不能買",
+     "d": "2025 年 6 月起，買大麻花要有泰國醫師開的處方（PT33），國外證明不算。2026 年又收緊了規定。去喝飲料、拍照可以，沒處方不要買。這間店還有沒有營業也查不到。",
+     "src": [
+      [
+       "泰國大麻規定整理",
+       "https://www.chiangraitimes.com/travel-guide/thailands-cannabis-rules-whats-legal-in-2026/"
+      ]
+     ]
+    },
+    {
+     "lv": "mid",
+     "cat": "open",
+     "t": "三龍街有些店週三休",
+     "d": "Time Out 列的 Koff & Bun、Sober Record Bar 都是週三休。其他店去之前看一下 IG。",
+     "src": [
+      [
+       "Time Out",
+       "https://www.timeout.com/bangkok/things-to-do/the-best-desserts-in-song-wat-an-eight-stop-walking-guide"
+      ]
+     ]
+    },
+    {
+     "lv": "mid",
+     "cat": "open",
+     "t": "Jek Pui 大約 15:00 才開",
+     "d": "各網站都寫 15:00 左右開，賣完就收（約 19:00～20:00）。太早到可能還沒開。",
+     "src": [
+      [
+       "Your Thai Guide",
+       "https://yourthaiguide.com/jek-pui-curry-rice-tourist-faq/"
+      ],
+      [
+       "Visit Thailand Today",
+       "https://www.visitthailandtoday.com/restaurants/bangkok/jek-pui"
+      ]
+     ]
+    },
+    {
+     "lv": "mid",
+     "cat": "safe",
+     "t": "民主紀念碑附近有抗議",
+     "d": "11 月有學生和油價抗議。那邊離龍蓮寺約 2 公里，不在路線上。路上看到大批人群聚集就繞開，不要靠近拍照。",
+     "src": [
+      [
+       "Khaosod",
+       "https://www.khaosodenglish.com/politics/2026/11/19/are-thailands-three-finger-protests-making-a-comeback/"
+      ],
+      [
+       "Nation",
+       "https://www.nationthailand.com/news/politics/40073910"
+      ]
+     ]
+    },
+    {
+     "lv": "info",
+     "cat": "air",
+     "t": "曼谷空氣一樣要注意",
+     "d": "同 12/22，口罩放包包裡。"
+    }
+   ]
+  },
+  "d24": {
+   "city": "bkk",
+   "items": [
+    {
+     "lv": "hi",
+     "cat": "rule",
+     "t": "Green House：沒處方不能買",
+     "d": "規定跟 12/23 的 Highland 一樣。另外 12/26 會搭飛機，任何大麻相關的東西都不能帶上飛機。"
+    },
+    {
+     "lv": "mid",
+     "cat": "event",
+     "t": "平安夜，傍晚會塞車",
+     "d": "17:30 出發剛好遇到下班和節日人潮，去芭達雅的車程可能比 2.5～3 小時更久（推估）。車上準備點零食。"
+    },
+    {
+     "lv": "mid",
+     "cat": "open",
+     "t": "Kuay Jab Mr. Joe 只收現金",
+     "d": "先換好泰銖小鈔。"
+    },
+    {
+     "lv": "mid",
+     "cat": "open",
+     "t": "Phed Mark 17:00 關門",
+     "d": "週四有開（週日才休），但一定要 17:00 前到。"
+    },
+    {
+     "lv": "info",
+     "cat": "safe",
+     "t": "芭達雅晚上",
+     "d": "飲料不要離開視線。按摩、喝酒都先問清楚價錢。"
+    },
+    {
+     "lv": "info",
+     "cat": "book",
+     "t": "Phed Mark、Mr. Joe：查不到訂位，現場排",
+     "d": "沒找到這兩間的訂位管道，當作現場排隊。Phed Mark 中午 12 點後隊伍很快變長，越早到越好。",
+     "src": [
+      [
+       "Wanderlog 評論",
+       "https://wanderlog.com/place/details/428449/phed-mark"
+      ]
+     ]
+    },
+    {
+     "lv": "info",
+     "cat": "book",
+     "t": "Topkart：現場買",
+     "d": "沒找到 Topkart 的線上訂票。網路上賣的「曼谷卡丁車」票多半是另一間 EasyKart，不要買錯。",
+     "src": [
+      [
+       "Time Out",
+       "https://www.timeout.com/bangkok/sports-and-fitness/topkart-bangkok"
+      ]
+     ]
+    }
+   ]
+  },
+  "d25": {
+   "city": "pty",
+   "items": [
+    {
+     "lv": "hi",
+     "cat": "safe",
+     "t": "快艇在碼頭售票亭買",
+     "d": "不要跟路邊拉客的人買。2026 年資料寫包船約 ฿1,500～3,000。上船前講好回程時間、上下船的海灘、是不是含來回。",
+     "src": [
+      [
+       "Pattaya Mail",
+       "https://www.pattayamail.com/latestnews/news/how-to-get-from-pattaya-to-koh-larn-ferry-times-prices-and-beach-guide-for-2026-561423"
+      ],
+      [
+       "格蘭島指南",
+       "https://pickyourtrail.com/blog/coral-island-pattaya-thailand/"
+      ]
+     ]
+    },
+    {
+     "lv": "hi",
+     "cat": "safe",
+     "t": "救生衣一定要穿",
+     "d": "快艇開很快、會跳。容易暈船的人出發前 30 分鐘先吃暈船藥。"
+    },
+    {
+     "lv": "mid",
+     "cat": "event",
+     "t": "聖誕節，碼頭會很擠",
+     "d": "年底假期大家都去格蘭島，以前新年期間碼頭和船都爆滿過。早點出發比較好。",
+     "src": [
+      [
+       "Pattaya Mail",
+       "https://www.pattayamail.com/news/packed-piers-and-full-boats-as-pattaya-new-year-crowds-flock-to-koh-larn-531135"
+      ]
+     ]
+    },
+    {
+     "lv": "mid",
+     "cat": "weather",
+     "t": "海邊紫外線超強",
+     "d": "防曬每 2 小時補一次，帶帽子、墨鏡。過去 10 年同一週約有 1/4 的天數下過雨，大多是短暫陣雨。"
+    },
+    {
+     "lv": "info",
+     "cat": "open",
+     "t": "Thepprasit 夜市今天有開",
+     "d": "只開週五～週日，12/25 剛好是週五。"
+    },
+    {
+     "lv": "info",
+     "cat": "event",
+     "t": "LAY Beach Club 20:00 有火舞",
+     "d": "想看就待到 20:00 後再去夜市。"
+    },
+    {
+     "lv": "mid",
+     "cat": "book",
+     "t": "LAY Beach Club 建議先打電話訂",
+     "d": "官方寫要事先訂位，訂位電話 +66 33 168 599（在 Meliá Pattaya 飯店）。聖誕節晚上人多，6 人想要好位子最好先訂。",
+     "src": [
+      [
+       "TTG Asia",
+       "https://www.ttgasia.com/2025/08/01/new-beach-club-opens-in-pattaya-with-rooftop-lounge-and-cocktail-pool/"
+      ]
+     ]
+    }
+   ]
+  },
+  "d26": {
+   "city": "bkk",
+   "items": [
+    {
+     "lv": "hi",
+     "cat": "move",
+     "t": "從廊曼 DMK 飛，不是素萬那普",
+     "d": "FD234 12/27 02:35 起飛。亞航報到櫃台通常起飛前 60 分鐘關（約 01:35，以官網為準）。深夜出境可能排 10～60 分鐘，22:30 到機場剛好，不要再晚。"
+    },
+    {
+     "lv": "hi",
+     "cat": "move",
+     "t": "退稅：先蓋章，再託運",
+     "d": "到機場第一件事是在報到前找海關（VAT Refund）蓋章，蓋完才能託運行李。過出境後再去退稅櫃台領錢。順序錯了會退不到。",
+     "src": [
+      [
+       "Trip.com 退稅",
+       "https://www.trip.com/guide/info/thailand-tax-refund.html"
+      ],
+      [
+       "Chiang Rai Times",
+       "https://www.chiangraitimes.com/travel-guide/suvarnabhumi-vat-refund/"
+      ]
+     ]
+    },
+    {
+     "lv": "hi",
+     "cat": "rule",
+     "t": "大麻相關的東西都不能帶走",
+     "d": "退房前用完或丟掉，行李、外套口袋都檢查一次。"
+    },
+    {
+     "lv": "mid",
+     "cat": "rule",
+     "t": "亞航手提行李限 7 公斤",
+     "d": "伴手禮買很多的人，退房前先秤，超重在櫃台補錢很貴。有買託運額度的要確認是幾公斤。"
+    },
+    {
+     "lv": "mid",
+     "cat": "open",
+     "t": "恰圖恰：中午最擠最熱",
+     "d": "週六有開。很多攤只收現金，ATM 不好找。包包背前面。旁邊的 JJ Mall 有冷氣，可以進去躲。",
+     "src": [
+      [
+       "恰圖恰官方 FAQ",
+       "https://www.chatuchakmarket.org/tips-and-faqs/"
+      ]
+     ]
+    },
+    {
+     "lv": "mid",
+     "cat": "open",
+     "t": "SkyFlyers 時間說法不一",
+     "d": "有寫 13:00～22:00，也有寫週四～週日 14:30～23:00。19:30 去應該都在營業時間內，出發前再看一次官網。",
+     "src": [
+      [
+       "The Thaiger",
+       "https://thethaiger.com/guides/best-of/things-to-do/skyflyers-is-one-of-the-worlds-tallest-rides-is-now-open-in-bangkok"
+      ],
+      [
+       "Thairath",
+       "https://en.thairath.co.th/money/business_marketing/marketing_trends/2898716"
+      ]
+     ]
+    },
+    {
+     "lv": "mid",
+     "cat": "book",
+     "t": "SkyFlyers 可以先買票",
+     "d": "Pelago 等平台有賣線上票，能免排隊買票；但營業時間各平台寫的不一樣，買之前看清楚日期和時段。",
+     "src": [
+      [
+       "Pelago",
+       "https://www.pelago.com/en/activity/pmj871b4k-skyflyers-thailand/"
+      ]
+     ]
+    },
+    {
+     "lv": "info",
+     "cat": "book",
+     "t": "Sky Bar：不能訂，現場排",
+     "d": "只賣飲料、現場排隊。17:00 一開門就到比較不用等。"
+    }
+   ]
+  }
+ }
+}
