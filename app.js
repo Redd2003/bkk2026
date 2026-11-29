@@ -466,6 +466,8 @@ function render() {
  if ($("toolSheet").open && tool === "check") { const y = $("toolBody").scrollTop; $("toolBody").innerHTML = checkHTML(); $("toolBody").scrollTop = y }
  const all = cur === "all";
  $("overview").hidden = !all; $("dayView").hidden = all;
+ document.body.classList.toggle("ov", all);
+ if (all) { const d = Math.ceil((new Date(2026, 11, 21) - new Date()) / 864e5); $("pstCount").textContent = d > 0 ? `倒數 ${d} 天` : d > -7 ? `第 ${1 - d} 天` : "" }
  if (all) $("memoFab").hidden = true;
  if (all) renderOverview(); else { renderStops(); renderPhotos() }
 }

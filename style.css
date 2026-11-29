@@ -341,3 +341,23 @@ legend{padding:0 6px;font-weight:700;font-size:14px}
 .dvph small{font:400 12px var(--sans);color:var(--faint)}
 .dv-say-btn{min-height:56px;font-size:17px;background:#1f6f6a;color:#fff;border:0;margin-top:4px}
 @media (prefers-reduced-motion:reduce){.spk.on,.dv-say-btn.on{animation:none}}
+
+/* ---------- 總覽的電影海報式開場 ---------- */
+.pst,.pst-x{display:none}
+body.ov .top{position:relative;overflow:hidden;color:#f6efe3;padding-bottom:22px;background:#140d09}
+body.ov .pst{display:block;position:absolute;inset:0}
+body.ov .pst svg{width:100%;height:100%;display:block}
+body.ov .toprow{position:relative;display:grid;grid-template-rows:auto 1fr;min-height:min(72vh,560px)}
+body.ov .topbtns{order:-1;justify-self:end}
+body.ov .ttl{align-self:end}
+body.ov .editbtn{background:rgba(20,13,9,.35);border-color:rgba(246,239,227,.35);color:#f6efe3;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+body.ov .eyebrow{color:#f2c99b;letter-spacing:.3em}
+body.ov h1{font-size:clamp(44px,13vw,68px);line-height:1.05;letter-spacing:.04em;margin-top:6px;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+body.ov .sub{display:none}
+body.ov .pst-x{display:block}
+.pst-tag{margin:10px 0 0;font:600 16px/1.5 var(--serif);color:#f6efe3;opacity:.92}
+.pst-date{margin:12px 0 0;display:flex;align-items:center;gap:10px;font:800 22px/1 var(--num);letter-spacing:.06em;color:#ff5a3c}
+.pst-date span{font:600 12px/1 var(--sans);letter-spacing:.02em;color:#140d09;background:#f6efe3;border-radius:999px;padding:5px 9px}
+.pst-date span:empty{display:none}
+.pst-bill{margin:16px 0 0;font:500 10px/1.7 var(--num);letter-spacing:.14em;color:rgba(246,239,227,.55);text-transform:uppercase}
+@media (min-width:720px){body.ov .toprow{min-height:460px}}

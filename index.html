@@ -17,15 +17,58 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 <header class="top">
+ <div class="pst" aria-hidden="true">
+  <svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMax slice">
+   <defs>
+    <linearGradient id="pSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe2c8"/><stop offset=".45" stop-color="#e2b583"/><stop offset=".7" stop-color="#b97a4c"/><stop offset="1" stop-color="#6b4129"/></linearGradient>
+    <radialGradient id="pSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6df" stop-opacity=".95"/><stop offset="1" stop-color="#fff6df" stop-opacity="0"/></radialGradient>
+    <linearGradient id="pFade" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#140d09" stop-opacity="0"/><stop offset=".72" stop-color="#140d09" stop-opacity=".55"/><stop offset="1" stop-color="#140d09" stop-opacity=".92"/></linearGradient>
+    <radialGradient id="pVig" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
+    <filter id="pGrain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .4  0 0 0 0 .3  0 0 0 .5 0"/></filter>
+   </defs>
+   <rect width="400" height="520" fill="url(#pSky)"/>
+   <circle cx="292" cy="168" r="78" fill="url(#pSun)"/>
+   <circle cx="292" cy="168" r="22" fill="#fff4da" opacity=".85"/>
+   <g fill="#a9805f" opacity=".45">
+    <rect x="0" y="262" width="22" height="80"/><rect x="24" y="248" width="16" height="94"/><rect x="44" y="270" width="26" height="72"/><rect x="74" y="236" width="14" height="106"/><rect x="92" y="258" width="30" height="84"/><rect x="128" y="244" width="18" height="98"/><rect x="150" y="266" width="24" height="76"/><rect x="178" y="230" width="12" height="112"/><rect x="194" y="254" width="28" height="88"/><rect x="226" y="262" width="20" height="80"/><rect x="250" y="240" width="16" height="102"/><rect x="270" y="258" width="34" height="84"/><rect x="308" y="246" width="18" height="96"/><rect x="330" y="268" width="26" height="74"/><rect x="360" y="252" width="16" height="90"/><rect x="380" y="264" width="20" height="78"/>
+   </g>
+   <g fill="#6e4b36" opacity=".8">
+    <rect x="8" y="286" width="30" height="80"/><rect x="40" y="300" width="22" height="66"/>
+    <path d="M70 366V296l6-4h20l6 4v70z"/>
+    <rect x="112" y="262" width="20" height="104"/><rect x="118" y="246" width="2" height="16"/>
+    <path d="M150 366V214h6v-8h10v8h6v152z"/><rect x="160" y="190" width="2" height="16"/>
+    <rect x="186" y="292" width="26" height="74"/>
+    <path d="M228 366V236h8v-10h8v-10h8v-10h8v146z"/>
+    <rect x="270" y="278" width="22" height="88"/><rect x="298" y="252" width="18" height="114"/><rect x="306" y="232" width="2" height="20"/>
+    <rect x="322" y="296" width="30" height="70"/><rect x="356" y="270" width="18" height="96"/><rect x="378" y="290" width="22" height="76"/>
+   </g>
+   <path fill="#4b3123" d="M34 366l4-30h4l2-18h3l2-22h2l1-20h1l1-14 1 14h1l1 20h2l2 22h3l2 18h4l4 30z"/>
+   <path fill="#4b3123" d="M16 366l3-14h2l2-10h2l1-12 1 12h2l2 10h2l3 14zM70 366l3-14h2l2-10h2l1-12 1 12h2l2 10h2l3 14z"/>
+   <rect y="366" width="400" height="34" fill="#8a5d40"/>
+   <g stroke="#e7c79d" stroke-opacity=".35" stroke-width="1.2"><path d="M40 376h60M150 382h90M280 374h70M90 390h50M220 392h80"/></g>
+   <path fill="#2a1b12" d="M0 412L400 352V520H0z"/>
+   <path fill="#3a271b" d="M230 520V470h40v-14h40v-14h40v-14h50V520z"/>
+   <path stroke="#1a110b" stroke-width="3" fill="none" d="M0 394L400 334"/>
+   <g stroke="#1a110b" stroke-width="2"><path d="M40 388v24M120 376v24M200 364v24M280 352v24M360 340v24"/></g>
+   <rect width="400" height="520" fill="url(#pFade)"/>
+   <rect width="400" height="520" fill="url(#pVig)"/>
+   <rect width="400" height="520" filter="url(#pGrain)" opacity=".16"/>
+  </svg>
+ </div>
  <div class="wrap toprow">
-  <div>
+  <div class="ttl">
    <p class="eyebrow">BANGKOK · PATTAYA · 6 人</p>
    <h1>曼谷・芭達雅</h1>
    <p class="sub">12/21（一）→ 12/27（日）02:35 返台</p>
+   <div class="pst-x">
+    <p class="pst-tag">這一次，每一天都要記得。</p>
+    <p class="pst-date">12.21 — 12.27<span id="pstCount"></span></p>
+    <p class="pst-bill">主演 六位旅伴　取景 曼谷・芭達雅・格蘭島　片長 七天<br>特別演出 Sky Bar 64F　出品 2026 曼谷行</p>
+   </div>
   </div>
   <div class="topbtns">
   <button class="editbtn tbtn" id="toolBtn" type="button" aria-haspopup="dialog" aria-label="工具：清單、匯率、給司機看">
@@ -189,8 +232,8 @@
  <div class="drv-in" id="drvBody"></div>
  <button class="btn ghost drv-x" type="button" data-close>關閉</button>
 </dialog>
-<script src="config.js?v=12"></script>
-<script src="store.js?v=12"></script>
-<script src="app.js?v=12"></script>
+<script src="config.js?v=13"></script>
+<script src="store.js?v=13"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>
