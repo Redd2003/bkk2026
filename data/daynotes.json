@@ -212,9 +212,13 @@
     {
      "lv": "hi",
      "cat": "rule",
-     "t": "Highland Café：沒處方不能買",
-     "d": "2025 年 6 月起，買大麻花要有泰國醫師開的處方（PT33），國外證明不算。2026 年又收緊了規定。去喝飲料、拍照可以，沒處方不要買。這間店還有沒有營業也查不到。",
+     "t": "Green Room：時間和店況沒查證",
+     "d": "Time Out 寫 16:00～02:00、在 Sukhumvit 29（Asok 附近），但頁面資料可能是舊的，出發前看一下 Google 地圖。如果店裡有賣大麻相關產品：2025 年 6 月起要有泰國醫師開的處方（PT33）才能買，國外證明不算。",
      "src": [
+      [
+       "Time Out",
+       "https://timeout.com/bangkok/restaurants/green-room-bangkok"
+      ],
       [
        "泰國大麻規定整理",
        "https://www.chiangraitimes.com/travel-guide/thailands-cannabis-rules-whats-legal-in-2026/"
@@ -280,7 +284,7 @@
      "lv": "hi",
      "cat": "rule",
      "t": "Green House：沒處方不能買",
-     "d": "規定跟 12/23 的 Highland 一樣。另外 12/26 會搭飛機，任何大麻相關的東西都不能帶上飛機。"
+     "d": "2025 年 6 月起，買大麻花要有泰國醫師開的處方（PT33），國外證明不算。另外 12/26 會搭飛機，任何大麻相關的東西都不能帶上飛機。"
     },
     {
      "lv": "mid",
