@@ -29,6 +29,7 @@ const ICON = {
  chev: '<path d="M6 9l6 6 6-6"/>',
  grip: '<circle cx="9" cy="6" r="1.2"/><circle cx="15" cy="6" r="1.2"/><circle cx="9" cy="12" r="1.2"/><circle cx="15" cy="12" r="1.2"/><circle cx="9" cy="18" r="1.2"/><circle cx="15" cy="18" r="1.2"/>',
  route: '<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 000-7H9a3.5 3.5 0 010-7h7"/>',
+ walk: '<circle cx="13" cy="4.5" r="1.8"/><path d="M9.5 21l2-6.5 2.5 2.5v4M8 11.5l2.5-3.5 3.5 1 2 3 2.5 1M10.5 8l-1 6"/>',
  bed: '<path d="M3 18V6M3 14h18v4M21 14v-3a3 3 0 00-3-3h-7v6"/><circle cx="7" cy="10.5" r="1.8"/>'
 };
 const ic = (n, cls = "i") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
@@ -87,7 +88,7 @@ function renderOverview() {
  const stays = [["bkk", "12/21–12/24"], ["pty", "12/24–12/26"]];
  $("stayBox").innerHTML = `<h3>住宿</h3>` + stays.map(([k, n]) => {
   const h = H(k) || {}; const link = h.maps_link || h.mapsLink || (h.q ? mapUrl(h.q) : "");
-  return `<div class="stayi"><span><b>${esc(h.name || HNAME[k])}</b><small>${HNAME[k]}・${n}</small></span>${link ? `<a class="btn ghost small" href="${esc(link)}" target="_blank" rel="noopener">${ic("pin")}地圖</a>` : ""}</div>`;
+  return `<div class="stayi"><span><b>${esc(h.name || HNAME[k])}</b><small>${HNAME[k]}・${n}</small></span><span class="stayb">${k === "bkk" ? `<button class="btn ghost small" type="button" data-near="bkk">${ic("walk")}附近</button>` : ""}${link ? `<a class="btn ghost small" href="${esc(link)}" target="_blank" rel="noopener">${ic("pin")}地圖</a>` : ""}</span></div>`;
  }).join("") + `<button class="btn ghost small edonly" type="button" data-hotel>${ic("bed")}住宿設定</button>`;
 }
 
@@ -101,8 +102,9 @@ function timeCell(s) {
  return `<div class="tm${word ? " word" : ""}">${inner}</div>`;
 }
 function actsFor(s) {
- const q = s.q || s.name || "", sv = svUrl(s);
- return `${q ? `<a class="btn" href="${esc(mapUrl(q))}" target="_blank" rel="noopener">${ic("pin")}地圖</a><a class="btn ghost" href="${esc(navUrl(q))}" target="_blank" rel="noopener">${ic("nav")}導航</a>` : ""}${sv ? `<a class="btn ghost" href="${esc(sv)}" target="_blank" rel="noopener">${ic("eye")}街景</a>` : ""}${editing ? `<button class="btn ghost" type="button" data-ed="${esc(s.id)}">${ic("edit")}編輯</button>` : ""}`;
+ const q = s.q || s.name || "", sv = svUrl(s), bk = H("bkk");
+ const atBkk = hasLL(s) && hasLL(bk) && Math.abs(s.lat - bk.lat) < 0.0007 && Math.abs(s.lng - bk.lng) < 0.0007;
+ return `${atBkk ? `<button class="btn ghost wide" type="button" data-near="bkk">${ic("walk")}住宿附近有什麼（走路可到）</button>` : ""}${q ? `<a class="btn" href="${esc(mapUrl(q))}" target="_blank" rel="noopener">${ic("pin")}地圖</a><a class="btn ghost" href="${esc(navUrl(q))}" target="_blank" rel="noopener">${ic("nav")}導航</a>` : ""}${sv ? `<a class="btn ghost" href="${esc(sv)}" target="_blank" rel="noopener">${ic("eye")}街景</a>` : ""}${editing ? `<button class="btn ghost" type="button" data-ed="${esc(s.id)}">${ic("edit")}編輯</button>` : ""}`;
 }
 function renderStops() {
  if (drag) { pending = true; return }
@@ -159,7 +161,9 @@ function drawMap(its, d) {
  const bounds = [];
  const hp = [];
  if (hasLL(hs)) hp.push([hs, "s"]); if (hasLL(he) && he !== hs) hp.push([he, "e"]);
- for (const [h] of hp) { L.marker([h.lat, h.lng], { icon: pinIcon("H", "h"), title: h.name }).bindTooltip(h.name).addTo(mk); bounds.push([h.lat, h.lng]) }
+ // 某一站就在飯店（例如「入住」）時，不另外畫 H，免得把那一站的號碼蓋住
+ const near = (a, b) => Math.abs(a.lat - b.lat) < 0.0007 && Math.abs(a.lng - b.lng) < 0.0007;
+ for (const [h] of hp) { if (pts.some(p => near(p, h))) continue; L.marker([h.lat, h.lng], { icon: pinIcon("H", "h"), title: h.name }).bindTooltip(h.name).addTo(mk); bounds.push([h.lat, h.lng]) }
  // 路線：飯店 → 各站 → 飯店（直線示意）
  if (pts.length) {
   if (hasLL(hs)) L.polyline([[hs.lat, hs.lng], [pts[0].lat, pts[0].lng]], { color: hotelC, weight: 2, dashArray: "4 6", opacity: .8 }).addTo(mk);
@@ -454,6 +458,24 @@ $("toolBtn").addEventListener("click", () => openTools());
 document.querySelectorAll("[data-tool]").forEach(b => b.addEventListener("click", () => { tool = b.dataset.tool; renderTool() }));
 $("toolSheet").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.close() });
 $("drvDlg").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.close() });
+
+
+/* ---------- 住宿附近（走路可到） ---------- */
+let near = null;
+const NCAT = { conv: ["便利商店・超市", "rule"], food: ["吃的", "open"], cafe: ["咖啡・甜點", "event"], shop: ["逛逛・生活", "book"], other: ["藥局・ATM・按摩", "safe"] };
+async function openNear() {
+ openDlg($("nearSheet"));
+ if (!near) { $("nsB").innerHTML = `<p class="memo-f">讀取中…</p>`; try { near = await (await fetch("data/nearby.json?v=1")).json() } catch (e) { $("nsB").innerHTML = `<p class="memo-f">讀不到資料，連上網路再試一次。</p>`; return } }
+ const h = H("bkk") || {};
+ $("nsD").textContent = `${h.name || "曼谷住宿"}・走路 15 分鐘內`;
+ const row = x => `<li class="nr"><span class="nr-m">${x.min}<small>分</small></span><span class="nr-t"><b>${esc(x.n)}</b>${x.note ? `<small>${esc(x.note)}</small>` : ""}</span><a class="nr-a" href="${esc(navUrl(x.q || (x.lat + "," + x.lng)))}" target="_blank" rel="noopener" aria-label="走去 ${esc(x.n)}">${ic("nav")}</a></li>`;
+ $("nsB").innerHTML = (near.tips ? `<p class="nr-tip">${esc(near.tips)}</p>` : "") + Object.entries(NCAT).map(([k, [t, icn]]) => {
+  const xs = near.items.filter(x => x.c === k); if (!xs.length) return "";
+  return `<section class="nrs"><h4>${nic(icn)}${t}<span>${xs.length}</span></h4><ul>${xs.map(row).join("")}</ul></section>`;
+ }).join("") + `<p class="memo-f">${esc(near.src)}</p>`;
+}
+document.addEventListener("click", e => { if (e.target.closest("[data-near]")) openNear() });
+$("nearSheet").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.close() });
 
 /* ---------- 整頁 ---------- */
 function render() {

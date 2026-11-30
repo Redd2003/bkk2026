@@ -361,3 +361,19 @@ body.ov .pst-x{display:block}
 .pst-date span:empty{display:none}
 .pst-bill{margin:16px 0 0;font:500 10px/1.7 var(--num);letter-spacing:.14em;color:rgba(246,239,227,.55);text-transform:uppercase}
 @media (min-width:720px){body.ov .toprow{min-height:460px}}
+
+/* 住宿附近 */
+.stayb{display:flex;gap:6px;flex:none}
+.btn.wide{flex-basis:100%}
+.nr-tip{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--accent-soft);font-size:14px;line-height:1.6}
+.nrs h4{display:flex;align-items:center;gap:8px;margin:18px 0 4px;font:700 16px/1.3 var(--serif)}
+.nrs h4 .i{width:18px;height:18px;color:var(--accent)}
+.nrs h4 span{margin-left:auto;font:600 13px var(--num);color:var(--faint)}
+.nrs ul{list-style:none;margin:0;padding:0}
+.nr{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:6px;min-height:54px;border-bottom:1px solid var(--line)}
+.nr-m{font:700 18px/1 var(--num);color:var(--ink);text-align:center}
+.nr-m small{font:500 11px var(--sans);color:var(--faint);margin-left:1px}
+.nr-t{display:grid;gap:1px;padding:8px 0}
+.nr-t b{font-size:15px;font-weight:600;line-height:1.35}
+.nr-t small{font-size:12px;color:var(--mute);line-height:1.4}
+.nr-a{width:44px;height:44px;display:grid;place-items:center;color:var(--sea);border-radius:50%}
