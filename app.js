@@ -64,11 +64,18 @@ function items(k) {
   if (g && last && last.g === g) last.m.push(s); else out.push({ g, m: [s] });
  }
  return out.map((it, i) => {
-  const c = it.m.filter(hasLL);
+  const c = it.m.map(s => hasLL(s) ? s : hotelLL(s)).filter(Boolean);
   return { ...it, n: i + 1, must: it.m.some(s => s.must), lat: c.length ? c.reduce((a, s) => a + s.lat, 0) / c.length : null, lng: c.length ? c.reduce((a, s) => a + s.lng, 0) / c.length : null };
  });
 }
 const H = k => (k && data.hotels[k]) || null;
+// 「入住／退房／回飯店」這類點沒填座標時，跟著住宿設定的位置走
+function hotelLL(s) {
+ for (const k of ["bkk", "pty"]) { const h = H(k); if (h && hasLL(h) && s.q && h.q && s.q.trim() === h.q.trim()) return { lat: h.lat, lng: h.lng } }
+ return null;
+}
+// 泰國以外的點（例如高雄機場）不畫在當天地圖上，免得地圖被拉到很遠
+const inTH = p => p.lat > 5 && p.lat < 21 && p.lng > 97 && p.lng < 106;
 
 /* ---------- 日期列 ---------- */
 function renderDays() {
@@ -157,7 +164,8 @@ function drawMap(its, d) {
  const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#b9542a";
  const hotelC = getComputedStyle(document.documentElement).getPropertyValue("--hotel").trim() || "#3c4a8a";
  const hs = H(d.hs), he = H(d.he);
- const pts = its.filter(hasLL);
+ const pts = its.filter(it => hasLL(it) && inTH(it));
+ const abroad = its.filter(it => hasLL(it) && !inTH(it)).length;
  const bounds = [];
  const hp = [];
  if (hasLL(hs)) hp.push([hs, "s"]); if (hasLL(he) && he !== hs) hp.push([he, "e"]);
@@ -183,7 +191,7 @@ function drawMap(its, d) {
   else if (bounds.length === 1) map.setView(bounds[0], 15);
   else map.setView(d.k >= "d24" && d.k <= "d25" ? [12.92, 100.87] : [13.75, 100.53], 11);
  }, 0);
- const miss = its.length - pts.length;
+ const miss = its.length - pts.length - abroad;
  const hmiss = [d.hs, d.he].filter((k, i, a) => k && a.indexOf(k) === i && !hasLL(H(k))).length;
  $("mapCap").textContent = [miss ? `${miss} 站還沒有位置` : "", hmiss ? "飯店還沒設位置" : "", !miss && !hmiss ? "數字＝順序・H＝飯店" : ""].filter(Boolean).join("・");
  renderRouteLinks(its, d);
