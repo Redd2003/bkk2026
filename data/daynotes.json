@@ -82,10 +82,20 @@
      "d": "下飛機直接走去入境大廳排隊，廁所、換錢都等過關後再說；跟大家分散排不同隊沒關係，出關後在行李轉盤集合。隊伍分「外國人」和「泰國人」，排 Foreigners。入境卡 TDAC 沒填的現場要另外填，會卡很久。"
     },
     {
-     "lv": "mid",
+     "lv": "hi",
      "cat": "rule",
-     "t": "換錢：機場只換一點點",
-     "d": "機場匯率差，只換叫車和宵夜的錢。大筆的去市區 Asok 站附近的 Super Rich（綠色招牌匯率比較好）。能用現金就用現金，信用卡比較容易被盜刷。"
+     "t": "換錢：今晚先在機場換一點",
+     "d": "市區匯率好的 Super Rich 傍晚就關了（最晚大約 20:30），到飯店時都沒開，廊曼機場裡也沒有 Super Rich。出關後在機場銀行櫃台換「今晚夠用」的就好（宵夜＋來回 Grab，每人約 ฿500～1,000）。大筆的 12/22 中午在水門市場旁的 Super Rich 換。能用現金就用現金，信用卡比較容易被盜刷。",
+     "src": [
+      [
+       "機場換匯說明",
+       "https://travelhappy.info/exchanging-money-at-don-mueang-airport"
+      ],
+      [
+       "Super Rich 營業時間整理",
+       "https://www.exiap.com/guides/currency-exchanges-best-in-bangkok"
+      ]
+     ]
     },
     {
      "lv": "mid",
@@ -102,8 +112,8 @@
     {
      "lv": "mid",
      "cat": "move",
-     "t": "出機場只叫 App 的車",
-     "d": "Grab 或 Bolt 叫 6 人座（XL），上車點照 App 指示。不要跟在出口拉客的人走。廊曼到飯店約 40～60 分鐘（預估）。"
+     "t": "宵夜來回叫 App 的車",
+     "d": "機場到飯店已安排接送。去吃小火鍋來回用 Grab 或 Bolt，6 人座（XL）或分兩台，上車點照 App 指示。不要坐路邊拉客的車。"
     },
     {
      "lv": "info",
@@ -131,6 +141,18 @@
       [
        "Open-Meteo 歷史資料",
        "https://open-meteo.com/en/docs/air-quality-api"
+      ]
+     ]
+    },
+    {
+     "lv": "mid",
+     "cat": "rule",
+     "t": "12:15 先去 Super Rich 換錢",
+     "d": "在 Ratchadamri 巷子裡，走到水門市場約 5 分鐘。帶護照。各來源寫的營業時間不一樣（大約 09:00～17:00／18:00），中午去最保險。綠色、橘色 Super Rich 是兩家公司，匯率差不多。",
+     "src": [
+      [
+       "Exiap 換匯整理",
+       "https://www.exiap.com/guides/currency-exchanges-best-in-bangkok"
       ]
      ]
     },

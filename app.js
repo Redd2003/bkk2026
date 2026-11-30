@@ -243,7 +243,7 @@ function renderPhotos() {
 /* ---------- 天氣列＋當天小抄 ---------- */
 let notes = null, memoOpen = false;
 const wxData = {};
-fetch("data/daynotes.json?v=12").then(r => r.json()).then(j => { notes = j; render() }).catch(() => {});
+fetch("data/daynotes.json?v=13").then(r => r.json()).then(j => { notes = j; render() }).catch(() => {});
 const NIC = {
  rule: '<path d="M9 4h6v3H9z"/><path d="M15 5h3v16H6V5h3"/><path d="M9 13l2 2 4-4"/>',
  safe: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
