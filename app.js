@@ -92,6 +92,7 @@ function renderOverview() {
   const stay = d.he ? `住 ${esc(HNAME[d.he])}` : "深夜返台";
   return `<li><button class="ovc" type="button" data-go="${d.k}"><span class="ovd"><b>${d.d.split("/")[1]}</b><span>週${d.w}</span></span><span><h3>${esc(d.t)}</h3><p class="ovs">${names || "還沒有行程點"}</p><p class="ovh">${its.length} 站・${stay}${hiCount(d.k) ? `<span class="ovw">${hiCount(d.k)} 件必看</span>` : ""}</p></span></button></li>`;
  }).join("");
+ renderPool();
  const stays = [["bkk", "12/21–12/24"], ["pty", "12/24–12/26"]];
  $("stayBox").innerHTML = `<h3>住宿</h3>` + stays.map(([k, n]) => {
   const h = H(k) || {}; const link = h.maps_link || h.mapsLink || (h.q ? mapUrl(h.q) : "");
@@ -484,6 +485,19 @@ async function openNear() {
 }
 document.addEventListener("click", e => { if (e.target.closest("[data-near]")) openNear() });
 $("nearSheet").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.close() });
+
+
+/* ---------- 口袋名單：夜店酒吧（不排進哪一天，到時再選） ---------- */
+function renderPool() {
+ const xs = data.stops.filter(s => s.day === "pool").sort((a, b) => (a.o ?? 0) - (b.o ?? 0));
+ const el = $("poolBox");
+ if (!xs.length) { el.innerHTML = ""; return }
+ el.innerHTML = `<h3>口袋名單・夜店酒吧<small>還沒排進哪一天，到時看心情</small></h3>` + xs.map(s => {
+  const q = s.q || s.name;
+  return `<article class="poc">${thumb(s)}<div class="poc-b"><b>${esc(s.name)}</b>${s.t ? `<span class="poc-t">${esc(s.t)}</span>` : ""}${s.p ? `<p>${esc(s.p)}</p>` : ""}<div class="acts"><a class="btn" href="${esc(mapUrl(q))}" target="_blank" rel="noopener">${ic("pin")}地圖</a><a class="btn ghost" href="${esc(navUrl(hasLL(s) ? s.lat + "," + s.lng : q))}" target="_blank" rel="noopener">${ic("nav")}導航</a>${editing ? `<button class="btn ghost" type="button" data-ed="${esc(s.id)}">${ic("edit")}編輯</button>` : ""}</div></div></article>`;
+ }).join("");
+}
+$("poolBox").addEventListener("click", e => { const ed = e.target.closest("[data-ed]"); if (ed) openEd(data.stops.find(s => s.id === ed.dataset.ed)) });
 
 /* ---------- 整頁 ---------- */
 function render() {
