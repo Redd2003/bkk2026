@@ -219,6 +219,22 @@
      "cat": "book",
      "t": "AETHER：查不到訂位方式",
      "d": "新開的店，網路上沒有公開的訂位頁。想坐好位子，先私訊他們的 IG 問。"
+    },
+    {
+     "lv": "mid",
+     "cat": "event",
+     "t": "晚上夜店：Sing Sing Theater，帶護照正本",
+     "d": "泰國夜店要 20 歲以上，門口查「護照正本」（影本、照片通常不行）。有指南寫週二～週六營業，但週二可能人少，去之前看 IG 確認當晚活動。曼谷夜店大多 02:00 左右收。",
+     "src": [
+      [
+       "Bangkok nightclub guides 2026",
+       "https://www.tukme.co/blogs/tuk-me-bangkok-travel-by-tuk-tuk/best-nightclubs-in-bangkok"
+      ],
+      [
+       "Techno clubs 2026",
+       "https://bangkok-nights.com/guides/best-techno-clubs-bangkok-2026"
+      ]
+     ]
     }
    ]
   },
@@ -296,6 +312,22 @@
      "cat": "air",
      "t": "曼谷空氣一樣要注意",
      "d": "同 12/22，口罩放包包裡。"
+    },
+    {
+     "lv": "mid",
+     "cat": "event",
+     "t": "晚上夜店：Beam，帶護照正本",
+     "d": "泰國夜店要 20 歲以上，門口查「護照正本」（影本、照片通常不行）。有指南寫週三～週六 21:00～02:00，也有 2026 的指南說它現在比較低調，去之前看 IG 確認。隔天要退房，出門前先收好行李。曼谷夜店大多 02:00 左右收。",
+     "src": [
+      [
+       "Bangkok nightclub guides 2026",
+       "https://www.tukme.co/blogs/tuk-me-bangkok-travel-by-tuk-tuk/best-nightclubs-in-bangkok"
+      ],
+      [
+       "Techno clubs 2026",
+       "https://bangkok-nights.com/guides/best-techno-clubs-bangkok-2026"
+      ]
+     ]
     }
    ]
   },
@@ -449,22 +481,6 @@
       [
        "Chiang Rai Times",
        "https://www.chiangraitimes.com/travel-guide/suvarnabhumi-vat-refund/"
-      ]
-     ]
-    },
-    {
-     "lv": "mid",
-     "cat": "event",
-     "t": "可選：22:00 SUBWERK，最晚 00:30 走",
-     "d": "只開週五、六 22:00 起。去的話最晚 00:30 叫車去廊曼（深夜約 30～40 分鐘），亞航約 01:35 關櫃台。要退稅的人建議別去。太累就跳過，照原本 22:30 去機場。",
-     "src": [
-      [
-       "Rave Times",
-       "https://www.ravetimesth.com/subwerk-bangkoks-hard-techno-club"
-      ],
-      [
-       "Mustache Bangkok 夜店整理",
-       "https://mustachebangkok.com/best-underground-clubs-bangkok-2026/"
       ]
      ]
     },
