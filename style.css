@@ -377,15 +377,3 @@ body.ov .pst-x{display:block}
 .nr-t b{font-size:15px;font-weight:600;line-height:1.35}
 .nr-t small{font-size:12px;color:var(--mute);line-height:1.4}
 .nr-a{width:44px;height:44px;display:grid;place-items:center;color:var(--sea);border-radius:50%}
-
-/* 口袋名單 */
-.pool{margin-top:22px}
-.pool h3{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 10px;font:700 16px/1.3 var(--serif)}
-.pool h3 small{font:400 12px var(--sans);color:var(--faint)}
-.poc{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:14px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow)}
-.poc+.poc{margin-top:10px}
-.poc .th{width:56px;height:56px}
-.poc-b b{display:block;font-size:16px;line-height:1.35}
-.poc-t{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:600}
-.poc-b p{margin:8px 0 0;font-size:14px;line-height:1.65;color:var(--mute);white-space:pre-line}
-.poc .acts{margin-top:10px}
