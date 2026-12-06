@@ -3,8 +3,8 @@
 const S = window.Store;
 const DAYS = [
  { k: "d21", hs: "", he: "bkk", d: "12/21", w: "一", t: "抵達曼谷", n: "高雄 18:00 飛，20:35 到廊曼機場（DMK），約 22:00 出機場。6 人叫 2 台 Grab，或叫一台 6 人座大車。" },
- { k: "d22", hs: "bkk", he: "bkk", d: "12/22", w: "二", t: "水門・暹羅・AETHER・朱拉夜市・Sing Sing", n: "最晚 12:30～13:00 到水門就好，早上兩間起得來再去。" },
- { k: "d23", hs: "bkk", he: "bkk", d: "12/23", w: "三", t: "嵩越路（松瓦路）・鄭王廟・火山排骨・Beam", n: "最晚 12:00 到龍蓮寺站。晚上去 Green Room、Beam，隔天要退房，出門前先把行李收好。" },
+ { k: "d22", hs: "bkk", he: "bkk", d: "12/22", w: "二", t: "水門・暹羅・AETHER・朱拉夜市・夜店", n: "最晚 12:30～13:00 到水門就好，早上兩間起得來再去。" },
+ { k: "d23", hs: "bkk", he: "bkk", d: "12/23", w: "三", t: "嵩越路（松瓦路）・鄭王廟・火山排骨・夜店", n: "最晚 12:00 到龍蓮寺站。晚上 Green Room → Beam → SALONE，一路往飯店方向。隔天要退房，出門前先把行李收好。" },
  { k: "d24", hs: "bkk", he: "pty", d: "12/24", w: "四", t: "退房・吃逛・前往芭達雅", n: "包車已安排，行李整天放車上。退房時間請先確認。17:30 出發去芭達雅。" },
  { k: "d25", hs: "pty", he: "pty", d: "12/25", w: "五", t: "格蘭島快艇・週末夜市", n: "10:30 左右出發。包快艇前講好回程時間、上下船海灘、是否含來回。" },
  { k: "d26", hs: "pty", he: "", d: "12/26", w: "六", t: "恰圖恰・Sky Bar・Asiatique・廊曼返台", n: "最晚 10:30 退房出發。男生穿長褲＋包鞋（Sky Bar 規定）。大麻相關的東西退房前用完或丟掉，行李口袋都檢查，任何東西都不能帶上飛機。" }
@@ -251,7 +251,7 @@ function renderPhotos() {
 /* ---------- 天氣列＋當天小抄 ---------- */
 let notes = null, memoOpen = false;
 const wxData = {};
-fetch("data/daynotes.json?v=15").then(r => r.json()).then(j => { notes = j; render() }).catch(() => {});
+fetch("data/daynotes.json?v=16").then(r => r.json()).then(j => { notes = j; render() }).catch(() => {});
 const NIC = {
  rule: '<path d="M9 4h6v3H9z"/><path d="M15 5h3v16H6V5h3"/><path d="M9 13l2 2 4-4"/>',
  safe: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
