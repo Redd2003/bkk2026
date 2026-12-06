@@ -1,6 +1,6 @@
 // 資料層：同一組介面，兩種實作
 //  - demo：讀 data/*.json，改動只存在記憶體（還沒接雲端時用來看畫面）
-//  - live：Supabase（資料庫＋即時同步＋照片空間＋匿名登入＋通關碼）
+//  - live：Supabase（資料庫＋即時同步＋照片空間＋匿名登入，填暱稱就能編輯）
 (function () {
   const cfg = window.TRIP_CONFIG || {};
   const live = !!(cfg.supabaseUrl && cfg.supabaseAnonKey && window.supabase);
@@ -47,7 +47,7 @@
       state.stops = s; state.hotels = Object.fromEntries(h.map(x => [x.id, x]));
       emit();
     },
-    async join(code, nick) { if (!code.trim()) return false; lsSet(LS_NICK, nick); this.me.nick = nick; this.me.member = true; return true },
+    async join(nick) { lsSet(LS_NICK, nick); this.me.nick = nick; this.me.member = true; return true },
     leave() { lsSet(LS_NICK, null); this.me.member = false },
     async updateStop(id, patch) { const s = state.stops.find(x => x.id === id); if (s) Object.assign(s, patch); emit() },
     async addStop(body) { state.stops.push({ id: "n" + Date.now(), ...body }); emit() },
@@ -113,11 +113,11 @@
       const { data } = await sb.from("members").select("nick").eq("uid", this.me.uid).maybeSingle();
       this.me.member = !!data; lsSet(LS_MEMBER, data ? this.me.uid : null); if (data) { this.me.nick = data.nick; lsSet(LS_NICK, data.nick) }
     },
-    async join(code, nick) {
+    async join(nick) {
       let { data: { session } } = await sb.auth.getSession();
       if (!session) { const r = await sb.auth.signInAnonymously(); if (r.error) throw r.error; session = r.data.session }
       this.me.uid = session.user.id;
-      const ok = chk(await sb.rpc("join_trip", { p_code: code.trim(), p_nick: nick.trim() }));
+      const ok = chk(await sb.rpc("join_trip", { p_code: "", p_nick: nick.trim() }));
       if (ok) { this.me.member = true; this.me.nick = nick.trim(); lsSet(LS_NICK, this.me.nick); lsSet(LS_MEMBER, this.me.uid); await this.load("members") }
       return !!ok;
     },

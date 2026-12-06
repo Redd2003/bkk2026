@@ -534,10 +534,10 @@ let joinEdit = false;
 function openJoin(edit) { joinEdit = !!edit; $("jNick").value = S.me.nick || ""; $("jErr").textContent = ""; openDlg($("joinDlg")) }
 $("joinForm").addEventListener("submit", async e => {
  e.preventDefault(); $("jErr").textContent = "";
- const code = $("jCode").value, nick = $("jNick").value.trim(); if (!nick) return;
+ const nick = $("jNick").value.trim() || "旅伴";
  try {
-  const ok = await S.join(code, nick);
-  if (!ok) { $("jErr").textContent = "通關碼不對，再試一次。"; return }
+  const ok = await S.join(nick);
+  if (!ok) { $("jErr").textContent = "加入失敗，請稍後再試。"; return }
   $("joinDlg").close(); if (joinEdit) editing = true; render();
  } catch (err) { console.error(err); $("jErr").textContent = "連線失敗，請稍後再試。" }
 });

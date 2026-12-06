@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
 <header class="top">
@@ -152,12 +152,11 @@
 <!-- 加入編輯 -->
 <dialog id="joinDlg" aria-labelledby="joinT">
  <form id="joinForm" method="dialog">
-  <h3 id="joinT">加入編輯</h3>
-  <p class="dsub">輸入旅行通關碼，之後這支手機就能改行程、傳照片。</p>
-  <label class="f">通關碼<input id="jCode" autocomplete="off" required maxlength="40"></label>
-  <label class="f">你的暱稱（顯示在照片上）<input id="jNick" required maxlength="20" autocomplete="nickname"></label>
+  <h3 id="joinT">開始編輯</h3>
+  <p class="dsub">取個暱稱就能改行程、傳照片，這支手機之後不用再填。</p>
+  <label class="f">你的暱稱（顯示在你傳的照片上）<input id="jNick" maxlength="20" autocomplete="nickname" placeholder="旅伴"></label>
   <p class="err" id="jErr" role="alert"></p>
-  <div class="drow"><button class="btn ghost" type="button" data-close>取消</button><button class="btn" type="submit">加入</button></div>
+  <div class="drow"><button class="btn ghost" type="button" data-close>取消</button><button class="btn" type="submit">開始編輯</button></div>
  </form>
 </dialog>
 
@@ -235,8 +234,8 @@
  <div class="drv-in" id="drvBody"></div>
  <button class="btn ghost drv-x" type="button" data-close>關閉</button>
 </dialog>
-<script src="config.js?v=20"></script>
-<script src="store.js?v=20"></script>
-<script src="app.js?v=20"></script>
+<script src="config.js?v=21"></script>
+<script src="store.js?v=21"></script>
+<script src="app.js?v=21"></script>
 </body>
 </html>
